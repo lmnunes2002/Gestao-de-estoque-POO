@@ -18,21 +18,21 @@ public abstract class Produto {
 	public Produto() {
 	}
 
-	public Produto(String id, String nome, Double preco, Integer quantidade, Integer estoqueMinimo,
-			UnidadeMedida unidade, StatusProduto status, String corredor, String prateleira) {
+	public Produto(String id, String nome, Double preco, Integer estoqueMinimo, UnidadeMedida unidade,
+			StatusProduto status, Localizacao localizacao) {
 
-		if (preco <= 0 || quantidade < 0 || estoqueMinimo < 0) {
+		if (preco <= 0 || estoqueMinimo < 0) {
 			throw new IllegalArgumentException("Os valores númericos do produto não estão corretos.");
 		}
 
 		this.id = id;
 		this.nome = nome;
 		this.preco = preco;
-		this.quantidade = quantidade;
+		this.quantidade = 0;
 		this.estoqueMinimo = estoqueMinimo;
 		this.unidade = unidade;
 		this.status = status;
-		this.localizacao = new Localizacao(corredor, prateleira);
+		this.localizacao = localizacao;
 		atualizarStatus();
 	}
 
@@ -62,10 +62,6 @@ public abstract class Produto {
 
 	public Integer getQuantidade() {
 		return quantidade;
-	}
-
-	public void setQuantidade(Integer quantidade) {
-		this.quantidade = quantidade;
 	}
 
 	public Integer getEstoqueMinimo() {

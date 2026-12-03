@@ -2,13 +2,18 @@ package produtos;
 
 import java.time.LocalDate;
 
-public class ProdutoPerecivel extends Produto implements Tributavel{
+import enums.StatusProduto;
+import enums.UnidadeMedida;
+
+public class ProdutoPerecivel extends Produto implements Tributavel {
 	private LocalDate dataValidade;
 
 	public ProdutoPerecivel() {
 	}
 
-	public ProdutoPerecivel(LocalDate dataValidade) {
+	public ProdutoPerecivel(String id, String nome, Double preco, Integer estoqueMinimo, UnidadeMedida unidade,
+			StatusProduto status, Localizacao localizacao, LocalDate dataValidade) {
+		super(id, nome, preco, estoqueMinimo, unidade, status, localizacao);
 		this.dataValidade = dataValidade;
 	}
 
@@ -31,7 +36,7 @@ public class ProdutoPerecivel extends Produto implements Tributavel{
 	public double calcularImposto() {
 		return this.getPreco() * 0.05;
 	}
-	
+
 	@Override
 	public String getDescricao() {
 		return "";

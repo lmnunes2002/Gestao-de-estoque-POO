@@ -3,7 +3,9 @@ package pessoas;
 import java.util.ArrayList;
 import java.util.List;
 
+import notasfiscais.NotaCompra;
 import produtos.Produto;
+import service.Estoque;
 
 public class Fornecedor extends Pessoa{
 	private String cnpj;
@@ -46,6 +48,16 @@ public class Fornecedor extends Pessoa{
 	
 	public void removerProdutoFornecido(Produto produto) {
 		this.produtosFornecidos.remove(produto);
+	}
+	
+	public NotaCompra fornecer(String numero, Estoque estoque, Produto produto, int quantidade, double precoCusto) {
+	    if (!produtosFornecidos.contains(produto)) {
+	        throw new IllegalArgumentException("Este fornecedor não fornece o produto: " + produto.getNome());
+	    }
+	    NotaCompra nota = new NotaCompra(numero, this);
+	    nota.adicionarItem(produto, quantidade, precoCusto);
+	    estoque.processarNota(nota);
+	    return nota;
 	}
 	
 	@Override

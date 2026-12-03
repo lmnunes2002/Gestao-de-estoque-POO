@@ -1,0 +1,10 @@
+RELATÓRIO DE ESTOQUE BAIXO
+Gerado em: 03/12/2026 10:40
+Limite considerado: até 10 unidade(s)
+--------------------------------------------------------------------
+ID       PRODUTO                     QTD   MÍNIMO  SITUAÇÃO
+--------------------------------------------------------------------
+P1       Notebook                      4        3  ATENÇÃO
+P2       Leite                         5       10  ABAIXO DO MÍNIMO
+--------------------------------------------------------------------
+Produtos listados: 2

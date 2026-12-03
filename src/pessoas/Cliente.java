@@ -18,7 +18,8 @@ public class Cliente extends Pessoa {
 	public Cliente() {
 	}
 
-	public Cliente(String cpf) {
+	public Cliente(String id, String nome, String email, String cpf) {
+		super(id, nome, email);
 		this.cpf = cpf;
 	}
 

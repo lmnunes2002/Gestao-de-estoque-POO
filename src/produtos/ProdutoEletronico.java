@@ -1,12 +1,17 @@
 package produtos;
 
+import enums.StatusProduto;
+import enums.UnidadeMedida;
+
 public class ProdutoEletronico extends Produto implements Tributavel {
 	private int garantiaMeses;
 
 	public ProdutoEletronico() {
 	}
 
-	public ProdutoEletronico(int garantiaMeses) {
+	public ProdutoEletronico(String id, String nome, Double preco, Integer estoqueMinimo, UnidadeMedida unidade,
+			StatusProduto status, Localizacao localizacao, int garantiaMeses) {
+		super(id, nome, preco, estoqueMinimo, unidade, status, localizacao);
 		this.garantiaMeses = garantiaMeses;
 	}
 
